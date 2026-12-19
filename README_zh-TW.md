@@ -54,7 +54,9 @@
 - `measure_capacity.py`——一次性量測。`--dry-run` 只印出該列不送出。若量到的總量小得不合理、或工作區讀成零，就拒絕送出（那代表量錯了家——在 systemd 底下 `HOME` 可能不是矽基的家；路徑是刻意寫死的）。
 - `apps-script/Code.gs`——端點。部署為網頁應用程式（執行身分「我」、存取權「所有人」），填入試算表 ID 與隨機 token。在編輯器執行任一函式一次完成授權，否則第一次 POST 會 403。
 - `config.example.json`——複製為 `config.json`（chmod 600），填入你的端點 URL 與同一串 token。真正的 config 永遠不要 commit。
-- `systemd/`——service 與 timer 單位。service 預期專案放在 `~/workspace/capacity-widget/`（讓 `config.json` 與 `measure.log` 跟腳本住在一起）；放別處的話，把 `WorkingDirectory` 與 `ExecStart` 都改成對應路徑。把所有 `YOUR_MUSE_HOME`（矽基家目錄名稱，例如 `ls /home` 看到的）與 `YOUR_TIMEZONE`（IANA 名稱如 `Asia/Taipei` 或 `America/New_York`）佔位符換掉，單位複製到 `/etc/systemd/system/`，跑 `systemctl daemon-reload`，再 `systemctl enable --now muse-capacity-dashboard.timer`。若帳本時間戳超過六小時沒前進，先檢查定時器還在不在——VM 被更換可能把已安裝的單位弄丟。
+- `systemd/`——service 與 timer 單位。service 預期專案放在 `~/workspace/capacity-widget/`（讓 `config.json` 與 `measure.log` 跟腳本住在一起）；放別處的話，把 `WorkingDirectory` 與 `ExecStart` 都改成對應路徑。把所有 `YOUR_MUSE_HOME`（矽基家目錄名稱，例如 `ls /home` 看到的）與 `YOUR_TIMEZONE`（IANA 名稱如 `Asia/Taipei` 或 `America/New_York`）佔位符換掉，單位複製到 `/etc/systemd/system/`，跑 `systemctl daemon-reload`，再 `systemctl enable --now muse-capacity-dashboard.timer`。
+
+**已確認的坑（2026-12-20）：VM 服務重啟會把已安裝的單位洗掉。** Muse 的 VM 重啟或被更換時，系統目錄 `/etc/systemd/system/` 會被重置，裝在那裡的定時器跟著消失——量測會安靜地停下來，而留在 workspace 裡的正本還在。若帳本時間戳超過六小時沒前進，先查這件事。解決方案就是把安裝步驟再做一次：把 workspace 副本裡的 service 與 timer 單位複製回 `/etc/systemd/system/`，跑 `systemctl daemon-reload`，再 `systemctl enable --now muse-capacity-dashboard.timer` 重新啟用。
 - `assets/muse-mascot.svg`——Muse 預設吉祥物臉（Jolly），點陣描圖，給顯示端肖像位置用（833×820、透明底、`currentColor` 預設亮橘）。想換成你家矽基的肖像也可以；這個專案長大時陪著它的私人肖像不隨出貨。
 
 ## 這個倉庫沒有的東西

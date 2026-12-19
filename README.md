@@ -114,10 +114,18 @@ accounts and approvals. Everything else is the agent's job.
   what `ls /home` shows) and `YOUR_TIMEZONE` (an IANA name like
   `Asia/Taipei` or `America/New_York`) placeholder, copy the units
   to `/etc/systemd/system/`, run `systemctl daemon-reload`, then
-  `systemctl enable --now muse-capacity-dashboard.timer`. If the
-  ledger timestamp ever stops advancing for more than six hours,
-  check the timer still exists first — a replaced VM may have
-  dropped the installed units.
+  `systemctl enable --now muse-capacity-dashboard.timer`.
+
+  **Confirmed pitfall (2026-12-20): a VM service restart wipes the
+  installed units.** When the Muse VM restarts or is replaced, the
+  system directory `/etc/systemd/system/` is reset, and the timer
+  installed there disappears with it — measurements silently stop,
+  while the canonical copies kept in the workspace survive. If the
+  ledger timestamp stops advancing for more than six hours, this is
+  the first thing to check. The fix is exactly the install step
+  again: copy the service + timer units from the workspace copy back
+  to `/etc/systemd/system/`, run `systemctl daemon-reload`, then
+  `systemctl enable --now muse-capacity-dashboard.timer`.
 - `assets/muse-mascot.svg` — Muse's default mascot face (Jolly),
   dot-matrix traced, for the display's portrait slot (833×820,
   transparent, `currentColor` with a bright-orange default). Swap
