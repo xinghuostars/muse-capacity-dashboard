@@ -1,0 +1,11 @@
+[Unit]
+Description=Measure Muse home capacity every six hours
+
+[Timer]
+OnCalendar=*-*-* 05,11,17,23:59:00 YOUR_TIMEZONE
+Persistent=true
+AccuracySec=1min
+Unit=muse-capacity-dashboard.service
+
+[Install]
+WantedBy=default.target

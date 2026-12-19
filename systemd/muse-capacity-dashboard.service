@@ -1,0 +1,10 @@
+[Unit]
+Description=Measure Muse home capacity and append one row to the ledger
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/YOUR_MUSE_HOME/workspace/capacity-widget
+ExecStart=/usr/bin/python3 /home/YOUR_MUSE_HOME/workspace/capacity-widget/measure_capacity.py
+TimeoutStartSec=180
+StandardOutput=journal
+StandardError=journal
