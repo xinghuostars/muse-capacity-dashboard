@@ -4,6 +4,16 @@
 
 <p align="center"><img src="https://img.shields.io/badge/measurement%20tokens-0-brightgreen?style=for-the-badge" alt="Measurement tokens: 0"></p>
 
+<p align="center">
+<img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT">
+<img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python 3.11+">
+<img src="https://img.shields.io/badge/systemd%20timer-6h-orange" alt="systemd timer: 6h">
+<img src="https://img.shields.io/badge/ledger-Google%20Sheets-green" alt="Ledger: Google Sheets">
+<img src="https://img.shields.io/badge/Muse-only-purple" alt="Muse only">
+<img src="https://img.shields.io/badge/tested-Windows%20%2B%20Android-lightgrey" alt="Tested: Windows + Android">
+<img src="https://img.shields.io/badge/silicon%20intelligence-is%20not%20the%20clerk-ffa02e" alt="Silicon intelligence is not the clerk">
+</p>
+
 A capacity ledger and glanceable widget for a Muse's home
 (the Muse VPS). Muse only — it relies on Muse Spaces, the glanceable widget, and the Muse home layout.
 
