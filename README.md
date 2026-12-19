@@ -1,5 +1,7 @@
 # Muse Capacity Dashboard
 
+<p align="center">English | <a href="README_zh-TW.md">繁體中文</a></p>
+
 <p align="center"><img src="assets/muse-mascot.svg" width="220" alt="Muse mascot Jolly holding an M sign"></p>
 
 <p align="center"><img src="https://img.shields.io/badge/measurement%20tokens-0-brightgreen?style=for-the-badge" alt="Measurement tokens: 0"></p>
